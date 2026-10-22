@@ -2,6 +2,7 @@
 
 | Minecraft | Branch | Java | Jar task |
 |---|---|---|---|
+| 26.3 | `ver/26.3` | 25 | `createPaperclipJar` |
 | 26.2 | `main` | 25 | `createPaperclipJar` |
 | 1.21.11 | `ver/1.21.11` | 21 | `createMojmapPaperclipJar` |
 
@@ -12,7 +13,7 @@ cd PaperStream
 ./gradlew createPaperclipJar
 ```
 
-For 1.21.11 check out `ver/1.21.11` first and use `createMojmapPaperclipJar`. The jar ends up in `paperstream-server/build/libs/`.
+For 26.3 check out `ver/26.3` first. For 1.21.11 check out `ver/1.21.11` and use `createMojmapPaperclipJar`. The jar ends up in `paperstream-server/build/libs/`.
 
 ## Working on patches
 

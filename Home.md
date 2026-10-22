@@ -8,6 +8,7 @@ PaperStream is a fork of [Paper](https://papermc.io) that uses less CPU, loads c
 
 | Minecraft | Branch | Java |
 |---|---|---|
+| 26.3 | `ver/26.3` | 25 |
 | 26.2 | `main` | 25 |
 | 1.21.11 | `ver/1.21.11` | 21 |
 

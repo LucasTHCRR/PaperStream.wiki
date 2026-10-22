@@ -10,6 +10,7 @@ On the first start PaperStream writes `paperstream.yml` next to `server.properti
 
 | Minecraft | Java |
 |---|---|
+| 26.3 | 25 or newer |
 | 26.2 | 25 or newer |
 | 1.21.11 | 21 or newer |
 
