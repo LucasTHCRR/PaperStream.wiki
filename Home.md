@@ -1,0 +1,30 @@
+# PaperStream Wiki
+
+PaperStream is a fork of [Paper](https://papermc.io) that uses less CPU, loads chunks faster and protects your server from lag machines. It is a drop-in replacement: worlds, plugins and configs keep working.
+
+**NOT OFFICIAL PAPER / not affiliated with PaperMC.** Please report problems to PaperStream, not to PaperMC: https://dc.gg/paperstream
+
+## Versions
+
+| Minecraft | Branch | Java |
+|---|---|---|
+| 26.2 | `main` | 25 |
+| 1.21.11 | `ver/1.21.11` | 21 |
+
+Status: alpha. More versions are planned.
+
+## Pages
+
+- [[Installation]]: put PaperStream on your server
+- [[Profiles]]: low, medium, performance, custom
+- [[Features]]: what PaperStream changes and what it never does
+- [[Configuration]]: every setting in `paperstream.yml`
+- [[Commands and Permissions]]
+- [[Migrating from Paper]]
+- [[PaperProxy Link]]
+- [[FAQ]]
+- [[Building]]
+
+## The one rule
+
+Every change PaperStream makes has its own switch in `paperstream.yml`. If you do not like something, turn it off.
