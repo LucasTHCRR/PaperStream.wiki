@@ -2,7 +2,7 @@
 
 PaperStream is a fork of [Paper](https://papermc.io) that uses less CPU, loads chunks faster and protects your server from lag machines. It is a drop-in replacement: worlds, plugins and configs keep working.
 
-**NOT OFFICIAL PAPER / not affiliated with PaperMC.** Please report problems to PaperStream, not to PaperMC: https://dc.gg/paperstream
+**NOT OFFICIAL PAPER / not affiliated with PaperMC.** Please report problems to PaperStream, not to PaperMC: https://dc.gg/paperstream or [support@paperstream.dev](mailto:support@paperstream.dev)
 
 ## Versions
 

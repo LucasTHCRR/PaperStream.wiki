@@ -19,4 +19,4 @@ See [[Profiles]]. In short: `performance` for 2 to 4 cores, `medium` otherwise.
 Please report it on Discord with the plugin name, version and the error from the log: https://dc.gg/paperstream
 
 **Where do I report problems?**
-To PaperStream, not to PaperMC: https://dc.gg/paperstream or the GitHub issues.
+To PaperStream, not to PaperMC: https://dc.gg/paperstream, [support@paperstream.dev](mailto:support@paperstream.dev) or the GitHub issues.
