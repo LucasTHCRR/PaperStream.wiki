@@ -12,6 +12,7 @@ On the first start PaperStream writes `paperstream.yml` next to `server.properti
 |---|---|
 | 26.3 | 25 or newer |
 | 26.2 | 25 or newer |
+| 26.1 | 25 or newer |
 | 1.21.11 | 21 or newer |
 
 If the server does not start and the log shows `UnsupportedClassVersionError`, the Java version is too old.
