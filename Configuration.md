@@ -72,6 +72,8 @@ The values below are the `medium` defaults, see [[Profiles]] for the others.
 | `world.redstone-clocks.trigger-seconds` | `10` | A chunk has to stay above the limit this many seconds in a row before it gets slowed down. Short bursts like a big piston door never trigger. |
 | `world.redstone-clocks.cooldown-seconds` | `60` | How long a chunk stays slowed down. It starts again while the clock keeps running. |
 | `world.redstone-clocks.notify` | `true` | Tell players with paperstream.notify.redstone (ops by default) where a clock was slowed down. The console always gets it. |
+| `world.hide-seed.enabled` | `false` | Against seed cracking mods: players get a fake seed hash, and ores and other decorations are placed with a secret seed. A cracked seed then shows wrong ore positions. Only chunks generated from now on are protected. |
+| `world.hide-seed.secret` | random | Secret seed for decorations, created on first start. Changing it changes ores in chunks generated afterwards. Never share it. |
 
 ## startup
 

@@ -46,6 +46,8 @@ Each feature has its switch in `paperstream.yml`, see [[Configuration]].
 
 **Per world MSPT.** `/paperstream mspt` shows how long each world takes per tick.
 
+**Seed hiding (off by default).** Against seed cracking mods: players get a fake seed hash, and ores and other decorations in newly generated chunks are placed with a secret seed. A cracked world seed then shows ores where there are none. Terrain, biomes and structures stay the same. Turn on with `world.hide-seed.enabled`.
+
 ## Measured
 
 Local test servers with bots.
