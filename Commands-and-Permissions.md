@@ -6,6 +6,7 @@ All commands need `paperstream.command` (ops by default).
 |---|---|
 | `/paperstream info` | TPS, MSPT, RAM and what PaperStream is doing right now (throttled redstone chunks, item piles, lag protection) |
 | `/paperstream mspt` | milliseconds per tick for each world |
+| `/paperstream lag [world] [count]` | chunks with the most entities and ticking block entities (hoppers, furnaces, ...), with coordinates, to find laggy farms |
 | `/paperstream pregen <world> <radius in chunks> [x z]` | generate chunks ahead of time, pauses while the server lags |
 | `/paperstream pregen stop` / `status` | stop or show a running pregeneration |
 | `/paperstream reload` | reload `paperstream.yml` |
