@@ -70,12 +70,13 @@ Directional loading, generation boost, the lag generation factor and worker prio
 
 ## Measured
 
-Paper 26.3 against PaperStream 1.0.0-BETA, default settings, same machine:
+Paper 26.3 against PaperStream 1.0.0-BETA, default settings, same machine. Corrected on 2026-11-13: the first flight numbers were measured the wrong way.
 
 | | Paper | PaperStream medium |
 |---|---|---|
-| Fast flight through new land, avg ms per tick | 91.1 | 11.7 |
-| Pregeneration, chunks per second | 55.0 | 119.5 |
-| Flight through saved land, CPU | 47.9 s | 24.8 s |
+| Fast flight through new land, chunks ready ahead of the player (of 11) | 1.1 | 10.9 |
+| Fast flight through new land, ticks over 50 ms | 13.7 | 0.7 |
+| Pregeneration, chunks per second | 60 | 185 |
+| Fast flight through saved land, CPU | 52.5 s | 29.4 s |
 
-Setup, all numbers including where Paper is ahead, the script and the raw data: [benchmarks](https://github.com/LucasTHCRR/PaperStream/tree/main/benchmarks/2026-11-07-paper-vs-paperstream).
+Setup, all numbers including where Paper is ahead and the raw data: [benchmarks](https://github.com/LucasTHCRR/PaperStream/tree/main/benchmarks/2026-11-07-paper-vs-paperstream).
