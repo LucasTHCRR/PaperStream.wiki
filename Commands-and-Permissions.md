@@ -7,6 +7,8 @@ All commands need `paperstream.command` (ops by default).
 | `/paperstream info` | TPS, MSPT, RAM and what PaperStream is doing right now (throttled redstone chunks, item piles, lag protection) |
 | `/paperstream mspt` | milliseconds per tick for each world |
 | `/paperstream lag [world] [count]` | chunks with the most entities and ticking block entities (hoppers, furnaces, ...), with coordinates, to find laggy farms |
+| `/paperstream report` | show what a server report would contain, nothing is sent |
+| `/paperstream report send` | send the report to reports.paperstream.dev, returns a private link and a delete key, see [[Features#reports]] |
 | `/paperstream pregen <world> <radius in chunks> [x z]` | generate chunks ahead of time, pauses while the server lags |
 | `/paperstream pregen stop` / `status` | stop or show a running pregeneration |
 | `/paperstream reload` | reload `paperstream.yml` |

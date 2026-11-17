@@ -34,6 +34,8 @@ The chunk worker threads (with `worker-threads: -1` in `paper-global.yml`) and t
 | `entities.tick-throttle.near-distance` | 48 | 32 | 24 |
 | `entities.tick-throttle.far-distance` | 80 | 56 | 40 |
 | `entities.tick-throttle.lag-mspt` | 40 | 40 | 30 |
+| `entities.ai-throttle.start-distance` | 32 | 32 | 24 |
+| `entities.ai-throttle.max-interval` | 2 | 2 | 3 |
 | `entities.pathfinding.max-per-tick` | 160 | 80 | 40 |
 | `entities.villager-brain-interval` | 1 (off) | 20 | 40 |
 | `entities.activation-check-interval` | 1 | 1 | 2 |
@@ -54,7 +56,16 @@ Everything from `performance`, plus:
 | `beta.sleeping-hoppers.enabled` | Hoppers with nothing to move stop checking every tick. Their inventory, a neighbor block, redstone or an item or container minecart coming close wakes them right away, at the latest after 20 ticks. 32,768 hoppers under chests: 1.7 ms down to 0.5 ms tick time. |
 | `beta.skip-unchanged-chunk-saves.enabled` | Chunks loaded from disk are only written again when they really changed. 625 loaded chunks: about 240 instead of 625 written. |
 
-Both are off in every other profile and can be turned on by hand in `paperstream.yml`. The startup log lists which beta optimizations are active.
+`performance-beta` also changes these values:
+
+| Setting | performance-beta |
+|---|---|
+| `paperchunks.idle-pregen.enabled` | true |
+| `chunks.unload.delay-seconds` | 10 (about 150 MB less heap after a long flight) |
+| `entities.ai-throttle.start-distance` | 16 |
+| `entities.ai-throttle.max-interval` | 4 |
+
+The beta optimizations above are off in every other profile and can be turned on by hand in `paperstream.yml`. The startup log lists which beta optimizations are active.
 
 ## Which one?
 

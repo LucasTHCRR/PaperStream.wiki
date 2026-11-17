@@ -22,9 +22,15 @@ Each feature has its switch in `paperstream.yml`, see [[Configuration]].
 
 **Off by default:** chunk send budget (`send-budget-ms`), prefetch ahead of fast players, fast travel (smaller simulation distance while flying fast). They change how the game feels, so you decide.
 
+**Idle pregeneration** (`performance-beta`). While the server has spare time, it generates the land around players and in the direction they look, at the lowest priority on the chunk workers. In a test flight after standing still for a minute: no moment without chunks ahead (before: 6.7% of the time), highest tick 38 instead of 59 ms. Costs CPU while players stand still and makes the world bigger.
+
+**Smaller worlds with lz4hc.** `chunks.region-compression: lz4hc` writes about 14% smaller region files than lz4, generating is about 10% slower. Same format as lz4, you can switch back and forth.
+
 ## Entities
 
 **Idle mob throttling.** Idle mobs further than 32 blocks from every player tick every 2nd tick, further than 56 blocks every 4th. Never throttled: mobs that fight, are ridden, leashed, hurt or falling, and villagers in danger or at night.
+
+**Mob AI throttle.** Far from every player, villagers run their behaviors and fighting mobs recalculate their path less often: from 32 blocks every 2nd tick in the default profile. Movement, physics, attack timing, sensors and memories stay at full speed. Never throttled: mobs chasing a player, trading or hurt villagers and panicking villagers, so iron farms and trading halls work as before (tested: same golems, job sites and restocks). With 1,500 mobs: 5 to 12% less tick time.
 
 **Villager brain.** A villager that has not moved for 10 seconds runs its AI every 20 ticks. Never throttled: trading, sleeping or hurt villagers, villagers at night, villagers that see a hostile mob or panic, villagers next to a player, and villagers that recently saw an iron golem (iron farms keep working).
 
@@ -33,6 +39,10 @@ Each feature has its switch in `paperstream.yml`, see [[Configuration]].
 **Item piles.** More than 64 dropped items in one block tick only once per second. Nothing is removed: picking up, hoppers and despawning keep working. Death drops (at most 41 stacks) never reach the limit.
 
 **Stack guard.** No more than 8 armor stands, minecarts or boats of one kind in one block, 96 per chunk. Only placing is refused, the player keeps the item. Plugins, `/summon` and marker armor stands are never limited.
+
+## Reports
+
+**Server report.** `/paperstream report` shows what a report would contain, `/paperstream report send` uploads it to reports.paperstream.dev and gives you a private link and a delete key. Nothing is sent automatically. When a world lags for 30 seconds or a tick takes over 2 seconds, the console only says that a report can be sent, and the report of that moment is kept ready for 10 minutes. A report holds server data only: versions, profile, CPU cores, memory, per world MSPT, chunk and entity counts (worlds as world_1, world_2), settings that differ from the profile and the plugin list. Never world names, player names, addresses, UUIDs, seeds or coordinates. At most one report every 10 minutes, deleted after 30 days.
 
 ## World
 

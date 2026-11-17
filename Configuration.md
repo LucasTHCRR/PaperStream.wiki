@@ -29,7 +29,7 @@ The values below are the `medium` defaults, see [[Profiles]] for the others.
 | `chunks.unload.fraction-per-tick` | `0.05` | Share of the waiting chunks unloaded per tick when more are waiting. Paper: 0.05. |
 | `chunks.worker-priority.nice` | `5` | Linux only: how many nice steps the chunk worker threads run below the main thread (0 = same priority, up to 19). With 2 to 4 cores the main thread then gets the CPU first while chunks generate. Needs a restart. |
 | `chunks.lag-generation-factor` | `0.5` | While a world is lagging (world.lag-protection.mspt), players may generate only this share of chunks at once. 1 = no change. |
-| `chunks.region-compression` | `lz4` | Compression for newly written chunks: lz4, deflate, none or keep (use server.properties). Old chunks stay readable. |
+| `chunks.region-compression` | `lz4` | Compression for newly written chunks: lz4, lz4hc, deflate, none or keep (use server.properties). lz4hc makes the world about 14% smaller than lz4 but generating new chunks is about 10% slower. Old chunks stay readable. |
 | `chunks.pregen.max-concurrent` | `16` | Chunks generated at the same time by /paperstream pregen. |
 | `chunks.pregen.pause-above-mspt` | `45.0` | Pregeneration pauses while the average MSPT is above this value. |
 | `chunks.fast-travel.enabled` | `false` | Off by default because it changes how the world behaves: while a player flies fast, only a small area around them ticks (mobs, crops, redstone). View distance stays the same. |
@@ -45,6 +45,9 @@ The values below are the `medium` defaults, see [[Profiles]] for the others.
 | `entities.tick-throttle.far-distance` | `56.0` | Beyond this many blocks idle mobs tick every 4th tick. |
 | `entities.tick-throttle.lag-mspt` | `40.0` | If a world averages more MSPT than this, throttled mobs in that world tick half as often again. |
 | `entities.tick-throttle.enabled` | `true` | Idle mobs far from every player tick less often. Fighting, riding, leashed, hurt or falling mobs are never throttled. |
+| `entities.ai-throttle.enabled` | `true` | Mobs far from every player think less often: villagers run their behaviors and fighting mobs recalculate their path only every few ticks. Movement, physics, attack timing, sensors and memories stay at full speed, mobs chasing a player and panicking villagers are never slowed. |
+| `entities.ai-throttle.start-distance` | `32.0` | Closer than this many blocks to a player nothing is throttled. |
+| `entities.ai-throttle.max-interval` | `2` | Beyond start-distance mobs think every 2nd tick, every 16 blocks further one tick less often, up to this value. 1 = off. |
 | `entities.pathfinding.max-per-tick` | `80` | New paths per world and tick. Mobs chasing an entity get twice this. |
 | `entities.pathfinding.budget-enabled` | `true` | Limit new path calculations per world and tick. Mobs that hit the limit simply retry a moment later. |
 | `entities.villager-brain-interval` | `20` | Villagers that have not moved for 10 seconds run their AI only every this many ticks. Trading villagers are never throttled. 1 = off. |
@@ -74,6 +77,25 @@ The values below are the `medium` defaults, see [[Profiles]] for the others.
 | `world.redstone-clocks.notify` | `true` | Tell players with paperstream.notify.redstone (ops by default) where a clock was slowed down. The console always gets it. |
 | `world.hide-seed.enabled` | `false` | Against seed cracking mods: players get a fake seed hash, and ores and other decorations are placed with a secret seed. A cracked seed then shows wrong ore positions. Only chunks generated from now on are protected. |
 | `world.hide-seed.secret` | random | Secret seed for decorations, created on first start. Changing it changes ores in chunks generated afterwards. Never share it. |
+
+## paperchunks
+
+| Setting | Default | What it does |
+|---|---|---|
+| `paperchunks.idle-pregen.enabled` | `false` | While the server has spare time it generates the land around players and in the direction they look, so it is ready when they get there. Runs at the lowest priority on the chunk workers, nothing is loaded or ticked. On in `performance-beta`. |
+| `paperchunks.idle-pregen.radius` | `8` | Chunks beyond the view distance to generate all around a player. |
+| `paperchunks.idle-pregen.ahead` | `16` | Chunks beyond the view distance to generate in the direction a player looks. |
+| `paperchunks.idle-pregen.max-concurrent` | `4` | Chunks generated at the same time. |
+| `paperchunks.idle-pregen.max-per-second` | `40` | Upper limit of chunks started per second. |
+| `paperchunks.idle-pregen.max-mspt` | `25.0` | Pauses in a world that averages more MSPT than this. |
+
+## report
+
+| Setting | Default | What it does |
+|---|---|---|
+| `report.console-hint` | `true` | When a world lags for 30 seconds or a tick takes over 2 seconds, the console says that a report can be sent with /paperstream report send. Nothing is ever sent automatically. |
+| `report.hint-mspt` | `50.0` | MSPT a world has to average for 30 seconds before the console hint appears. |
+| `report.url` | `https://reports.paperstream.dev` | Where /paperstream report send uploads to. |
 
 ## startup
 
