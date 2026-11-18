@@ -17,6 +17,21 @@ On the first start PaperStream writes `paperstream.yml` next to `server.properti
 
 If the server does not start and the log shows `UnsupportedClassVersionError`, the Java version is too old.
 
+## Faster startup with Java 25
+
+Java 25 can record which classes the server loads and reuse that on the next start. On a 4 core test machine the start went from about 11 to about 8.3 seconds, roughly 25% faster. Nothing in the server changes, it is only a Java option.
+
+**Pterodactyl egg:** already on. The first start records the cache (`paperstream.aot`, about 160 MB), every start after that uses it. It is recorded again after a PaperStream or Java update or when you change the JVM flags. Turn it off with the variable `Java startup cache` = 0.
+
+**Your own start script:** record once, then use it:
+
+```
+java -XX:AOTCacheOutput=paperstream.aot -jar server.jar --nogui
+java -XX:AOTCache=paperstream.aot -jar server.jar --nogui
+```
+
+The first line records while the server runs and writes the cache when it stops. After updating PaperStream or Java, delete `paperstream.aot` and record again. A cache that does not fit is ignored with a warning, the server still starts. Java 21 (Minecraft 1.21.11) does not support this.
+
 ## First steps
 
 - Small server with 2 to 4 cores? Run `/paperstream profile performance`, see [[Profiles]].
