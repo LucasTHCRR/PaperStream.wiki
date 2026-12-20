@@ -8,12 +8,12 @@ PaperStream is a fork of [Paper](https://papermc.io) that uses less CPU, loads c
 
 | Minecraft | Branch | Java |
 |---|---|---|
+| 26.4 | `ver/26.4` | 25 |
 | 26.3 | `ver/26.3` | 25 |
 | 26.2 | `main` | 25 |
 | 26.1 | `ver/26.1` | 25 |
-| 1.21.11 | `ver/1.21.11` | 21 |
 
-Status: beta. PaperStream supports the four newest Minecraft versions. Support for 1.21.11 ends when 26.4 is out.
+Status: beta. PaperStream supports the four newest Minecraft versions. 1.21.11 was dropped with 26.4.
 
 ## Pages
 

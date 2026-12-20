@@ -10,10 +10,10 @@ On the first start PaperStream writes `paperstream.yml` next to `server.properti
 
 | Minecraft | Java |
 |---|---|
+| 26.4 | 25 or newer |
 | 26.3 | 25 or newer |
 | 26.2 | 25 or newer |
 | 26.1 | 25 or newer |
-| 1.21.11 | 21 or newer |
 
 If the server does not start and the log shows `UnsupportedClassVersionError`, the Java version is too old.
 
@@ -30,7 +30,7 @@ java -XX:AOTCacheOutput=paperstream.aot -jar server.jar --nogui
 java -XX:AOTCache=paperstream.aot -jar server.jar --nogui
 ```
 
-The first line records while the server runs and writes the cache when it stops. After updating PaperStream or Java, delete `paperstream.aot` and record again. A cache that does not fit is ignored with a warning, the server still starts. Java 21 (Minecraft 1.21.11) does not support this.
+The first line records while the server runs and writes the cache when it stops. After updating PaperStream or Java, delete `paperstream.aot` and record again. A cache that does not fit is ignored with a warning, the server still starts.
 
 ## First steps
 
